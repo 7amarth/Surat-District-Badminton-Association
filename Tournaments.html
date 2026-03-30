@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDBA - Tournaments</title>
+    <!-- Favicon Added -->
+    <link rel="icon" href="Images/SDBA Logo.png" type="image/png">
+    
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .header-font { font-family: 'Montserrat', sans-serif; }
+        
+        /* Custom Colors */
+        .bg-sdba-blue { background-color: #2b3585; }
+        .text-sdba-blue { color: #2b3585; }
+        .bg-sdba-gold { background-color: #d4a037; }
+        .text-sdba-gold { color: #d4a037; }
+        
+        /* New Header Specific Colors */
+        .bg-header-orange { background-color: #f39c12; }
+        .bg-header-green { background-color: #00a651; }
+
+        /* Banner Font */
+        .banner-font { font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif; }
+
+        /* Ticker Animation */
+        .ticker-wrap { overflow: hidden; background-color: #2b3585; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .ticker { display: inline-block; white-space: nowrap; animation: ticker 25s linear infinite; color: white; }
+        @keyframes ticker { 0% { transform: translate3d(100%, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+        
+        /* Sidebar Hover Submenu Fix */
+        .sidebar-item:hover .sidebar-submenu { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen relative overflow-x-hidden">
+
+    <!-- Top Bar: Latest Updates Ticker -->
+    <div class="ticker-wrap relative font-semibold text-sm">
+        <div class="absolute left-0 top-0 z-10 bg-sdba-blue text-white px-6 py-2 uppercase font-bold text-xs h-full flex items-center shadow-[5px_0_10px_rgba(0,0,0,0.3)]">
+            Latest Updates
+        </div>
+        <div class="ticker pl-[160px]">
+            * Entries are open for the Surat District Badminton Championship 2026. Last date to register is April 15. * Notice for U-15 & U-17 Selection Trials. * SDBA Annual General Meeting scheduled for next month. *
+        </div>
+    </div>
+
+    <!-- MAIN CUSTOM HEADER -->
+    <header class="bg-white shadow-md z-50 relative">
+        <!-- Desktop Header -->
+        <div class="hidden lg:flex w-full max-w-[1400px] mx-auto h-[75px] bg-white header-font relative">
+            
+            <!-- Orange Home Button (Slanted Right) -->
+            <div class="h-full bg-header-orange flex items-center justify-center cursor-pointer hover:bg-orange-600 transition-colors z-20" 
+                 style="clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%); width: 200px;">
+                <a href="index.html" class="flex items-center text-white font-bold text-sm tracking-wide pr-4">
+                    <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    HOME
+                </a>
+            </div>
+
+            <!-- Logo & Text Area -->
+            <div class="flex items-center justify-center px-4 z-20 bg-white">
+                <img src="Images/SDBA Logo.png" alt="SDBA Logo" class="h-14 w-14 object-contain">
+                <div class="ml-3 flex flex-col justify-center pt-1">
+                    <span class="text-[#332e82] font-black text-[9px] md:text-[10px] leading-tight tracking-widest uppercase">SURAT DISTRICT</span>
+                    <span class="text-[#332e82] font-black text-[9px] md:text-[10px] leading-tight tracking-widest uppercase">BADMINTON ASSOCIATION</span>
+                </div>
+            </div>
+
+            <!-- Green Navigation Area -->
+            <div class="h-full flex flex-1 relative z-10">
+                <div class="absolute inset-y-0 left-[25px] right-[-100px] bg-header-green -z-10" style="transform: skewX(-22deg);"></div>
+                
+                <ul class="flex h-full w-full ml-[25px]">
+                    
+                    <!-- Tournaments (Active State styling applied optionally) -->
+                    <li class="group relative h-full flex-1 border-r-[1px] border-white/30 bg-green-800 transition-colors flex items-center justify-center" style="transform: skewX(-22deg);">
+                        <a href="Tournaments.html" class="flex items-center justify-center w-full h-full px-1 text-white font-bold text-[11px] xl:text-[13px] tracking-wide" style="transform: skewX(22deg);">
+                            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+                            </svg>
+                            <span>TOURNAMENTS</span>
+                        </a>
+                    </li>
+
+                    <!-- Ranking -->
+                    <li class="group relative h-full flex-1 border-r-[1px] border-white/30 hover:bg-green-700 transition-colors flex items-center justify-center" style="transform: skewX(-22deg);">
+                        <a href="Ranking.html" class="flex items-center justify-center w-full h-full px-1 text-white font-bold text-[11px] xl:text-[13px] tracking-wide" style="transform: skewX(22deg);">
+                            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                            </svg>
+                            <span>RANKING</span>
+                        </a>
+                    </li>
+
+                    <!-- News -->
+                    <li class="group relative h-full flex-1 border-r-[1px] border-white/30 hover:bg-green-700 transition-colors flex items-center justify-center" style="transform: skewX(-22deg);">
+                        <a href="News.html" class="flex items-center justify-center w-full h-full px-1 text-white font-bold text-[11px] xl:text-[13px] tracking-wide" style="transform: skewX(22deg);">
+                            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H5v-2h6v2zm0-4H5v-2h6v2zm8 4h-6V9h6v8z"/>
+                            </svg>
+                            <span>NEWS</span>
+                        </a>
+                    </li>
+
+                    <!-- Gallery -->
+                    <li class="group relative h-full flex-1 border-r-[1px] border-white/30 hover:bg-green-700 transition-colors flex items-center justify-center" style="transform: skewX(-22deg);">
+                        <a href="Gallery.html" class="flex items-center justify-center w-full h-full px-1 text-white font-bold text-[11px] xl:text-[13px] tracking-wide" style="transform: skewX(22deg);">
+                            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                            <span>GALLERY</span>
+                        </a>
+                    </li>
+
+                    <!-- Organization -->
+                    <li class="group relative h-full flex-1 hover:bg-green-700 transition-colors flex items-center justify-center" style="transform: skewX(-22deg);">
+                        <a href="#" class="flex items-center justify-center w-full h-full px-1 text-white font-bold text-[11px] xl:text-[13px] tracking-wide" style="transform: skewX(22deg);">
+                            <svg class="w-5 h-5 mr-1.5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                            </svg>
+                            <span>ORGANIZATION</span>
+                        </a>
+                        <ul class="absolute top-[75px] right-0 hidden group-hover:block bg-white shadow-xl border-t-4 border-header-orange min-w-[260px] z-50 text-left" style="transform: skewX(22deg); transform-origin: top right;">
+                            <li><a href="Organization-AboutUs.html" class="block px-6 py-3.5 border-b border-gray-100 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-header-orange transition-colors">ABOUT US</a></li>
+                            <li><a href="Organization-MissionVision.html" class="block px-6 py-3.5 border-b border-gray-100 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-header-orange transition-colors">MISSION & VISION</a></li>
+                            <li><a href="Organization-GBACommittee.html" class="block px-6 py-3.5 border-b border-gray-100 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-header-orange transition-colors">GBA COMMITTEE</a></li>
+                            <li><a href="Organization-TechnicalOfficial.html" class="block px-6 py-3.5 border-b border-gray-100 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-header-orange transition-colors">TECHNICAL OFFICIAL</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Mobile Header (Visible only on small screens) -->
+        <div class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b-4 border-header-green">
+            <div class="flex items-center space-x-3">
+                <img src="Images/SDBA Logo.png" alt="SDBA Logo" class="h-12 w-12 object-contain">
+                <div>
+                    <h1 class="text-sm font-extrabold text-[#332e82] leading-tight">SURAT DISTRICT</h1>
+                    <h1 class="text-sm font-extrabold text-[#332e82] leading-tight">BADMINTON ASSOC.</h1>
+                </div>
+            </div>
+            <button id="mobileMenuBtn" class="text-header-green p-2 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-[100] hidden flex-col pt-6 px-6 overflow-y-auto pb-10">
+        <div class="flex items-center justify-between mb-8 border-b-2 border-header-green pb-4">
+            <div class="flex items-center space-x-3">
+                <img src="Images/SDBA Logo.png" alt="SDBA Logo" class="h-10 w-10 object-contain">
+                <div>
+                    <h1 class="text-xs font-extrabold text-[#332e82] leading-tight">SURAT DISTRICT</h1>
+                    <h1 class="text-xs font-extrabold text-[#332e82] leading-tight">BADMINTON ASSOC.</h1>
+                </div>
+            </div>
+            <button id="closeMobileMenu" class="text-gray-500 hover:text-header-orange focus:outline-none p-2 rounded-full bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <ul class="flex flex-col space-y-2 text-base font-bold text-[#2b2b5c] header-font">
+            <li><a href="index.html" class="block p-3 rounded hover:bg-orange-50 hover:text-header-orange transition">HOME</a></li>
+            <li><a href="Tournaments.html" class="block p-3 rounded hover:bg-orange-50 hover:text-header-orange transition">TOURNAMENTS</a></li>
+            <li><a href="Ranking.html" class="block p-3 rounded hover:bg-orange-50 hover:text-header-orange transition">RANKING</a></li>
+            <li><a href="News.html" class="block p-3 rounded hover:bg-orange-50 hover:text-header-orange transition">NEWS</a></li>
+            <li><a href="Gallery.html" class="block p-3 rounded hover:bg-orange-50 hover:text-header-orange transition">GALLERY</a></li>
+            <li class="pt-2">
+                <span class="block p-3 text-header-green">ORGANIZATION</span>
+                <ul class="pl-4 flex flex-col space-y-1 text-sm font-semibold text-gray-600 border-l-2 border-gray-100 ml-4">
+                    <li><a href="Organization-AboutUs.html" class="block p-3 rounded hover:bg-gray-50 hover:text-header-orange transition">ABOUT US</a></li>
+                    <li><a href="Organization-MissionVision.html" class="block p-3 rounded hover:bg-gray-50 hover:text-header-orange transition">MISSION & VISION</a></li>
+                    <li><a href="Organization-GBACommittee.html" class="block p-3 rounded hover:bg-gray-50 hover:text-header-orange transition">GBA COMMITTEE</a></li>
+                    <li><a href="Organization-TechnicalOfficial.html" class="block p-3 rounded hover:bg-gray-50 hover:text-header-orange transition">TECHNICAL OFFICIAL</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Page Title Banner -->
+    <section class="bg-[#2b2b5c] py-12 text-center border-b-4 border-header-orange">
+        <h1 class="text-white text-4xl font-black uppercase header-font tracking-wider">Tournaments</h1>
+    </section>
+
+    <!-- UPCOMING TOURNAMENTS -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <h3 class="text-2xl font-black text-[#2b2b5c] header-font uppercase mb-6 border-l-4 border-header-green pl-3">Upcoming & Ongoing</h3>
+            
+            <div class="space-y-4">
+                <!-- Tournament Card 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 border-l-4 border-l-header-orange flex flex-col md:flex-row justify-between items-start md:items-center hover:shadow-md transition">
+                    <div class="mb-4 md:mb-0">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">Surat District Open Badminton Championship 2026</h4>
+                        <p class="text-sm text-gray-500 mb-1">Categories: U-13, U-15, U-17, Seniors</p>
+                        <p class="text-sm text-gray-500"><span class="font-semibold text-gray-700">Dates:</span> 20th Apr - 25th Apr 2026</p>
+                        <p class="text-sm text-gray-500"><span class="font-semibold text-gray-700">Venue:</span> Surat Indoor Stadium</p>
+                    </div>
+                    <div class="text-left md:text-right flex flex-col gap-2">
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1.5 rounded font-bold self-start md:self-end">Entries Open</span>
+                        <a href="#" class="text-white bg-sdba-blue text-sm font-semibold hover:bg-blue-800 px-4 py-2 rounded transition text-center mt-2">Register Now</a>
+                        <a href="#" class="text-blue-600 text-sm font-semibold hover:underline mt-1 text-center">Download Circular</a>
+                    </div>
+                </div>
+
+                <!-- Tournament Card 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 border-l-4 border-l-header-green flex flex-col md:flex-row justify-between items-start md:items-center hover:shadow-md transition">
+                    <div class="mb-4 md:mb-0">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">Gujarat State Selection Tournament (Surat Leg)</h4>
+                        <p class="text-sm text-gray-500 mb-1">Categories: U-19 & Seniors</p>
+                        <p class="text-sm text-gray-500"><span class="font-semibold text-gray-700">Dates:</span> 10th May - 14th May 2026</p>
+                        <p class="text-sm text-gray-500"><span class="font-semibold text-gray-700">Venue:</span> VNSGU Sports Complex</p>
+                    </div>
+                    <div class="text-left md:text-right flex flex-col gap-2">
+                        <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-3 py-1.5 rounded font-bold self-start md:self-end">Upcoming</span>
+                        <a href="#" class="text-blue-600 text-sm font-semibold hover:underline bg-blue-50 px-4 py-2 rounded transition hover:bg-blue-100 text-center mt-2">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAST TOURNAMENTS -->
+    <section class="py-16 bg-white">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <h3 class="text-2xl font-black text-gray-500 header-font uppercase mb-6 border-l-4 border-gray-300 pl-3">Past Tournaments</h3>
+            
+            <div class="space-y-4 opacity-80">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div class="mb-4 md:mb-0">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">SDBA Winter Classic 2025</h4>
+                        <p class="text-sm text-gray-500 mb-1">Categories: All Age Groups</p>
+                        <p class="text-sm text-gray-500"><span class="font-semibold text-gray-700">Dates:</span> 12th Dec - 18th Dec 2025</p>
+                    </div>
+                    <div class="text-left md:text-right">
+                        <span class="inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded font-bold mb-3">Concluded</span><br>
+                        <a href="#" class="text-sdba-blue text-sm font-semibold hover:underline bg-blue-50 px-4 py-2 rounded transition hover:bg-blue-100">View Results</a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div class="mb-4 md:mb-0">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">Surat District Sub-Junior Championship 2025</h4>
+                        <p class="text-sm text-gray-500 mb-1">Categories: U-13, U-15</p>
+                        <p class="text-sm text-gray-500"><span class="font-semibold text-gray-700">Dates:</span> 5th Sep - 9th Sep 2025</p>
+                    </div>
+                    <div class="text-left md:text-right">
+                        <span class="inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded font-bold mb-3">Concluded</span><br>
+                        <a href="#" class="text-sdba-blue text-sm font-semibold hover:underline bg-blue-50 px-4 py-2 rounded transition hover:bg-blue-100">View Results</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button class="px-6 py-2 border-2 border-gray-300 text-gray-600 font-semibold rounded hover:bg-gray-100 transition">Load More Past Events</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-auto border-t-4 border-header-green">
+        <div class="w-full max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div>
+                <div class="flex items-center space-x-3 mb-5">
+                    <img src="Images/SDBA Logo.png" alt="SDBA Logo" class="h-14 w-14 bg-white rounded-full p-1.5 object-contain">
+                    <h4 class="text-2xl font-black text-white header-font tracking-wide">SDBA</h4>
+                </div>
+                <p class="text-sm leading-relaxed text-gray-400">The official governing body for the sport of badminton in Surat District. Affiliated with the Gujarat Badminton Association.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-white mb-5 header-font uppercase tracking-wide">Contact Us</h4>
+                <p class="text-sm text-gray-400">Surat Indoor Stadium,<br>Athwa Lines, Surat, Gujarat 395007</p>
+                <p class="text-sm mt-3 text-gray-400"><span class="font-semibold text-gray-300">Email:</span> info@suratbadminton.org</p>
+                <p class="text-sm mt-1 text-gray-400"><span class="font-semibold text-gray-300">Phone:</span> +91 98765 43210</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-white mb-5 header-font uppercase tracking-wide">Follow Us</h4>
+                <div class="flex flex-col space-y-3">
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition w-fit">Facebook</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition w-fit">Instagram</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition w-fit">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs mt-10 border-t border-gray-800 pt-6 text-gray-500">
+            &copy; 2026 Surat District Badminton Association. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- FLOATING CONTACT US BUTTON -->
+    <button id="contactFab" class="fixed bottom-6 right-6 bg-[#f39c12] text-white p-4 rounded-full shadow-[0_4px_15px_rgba(243,156,18,0.6)] hover:bg-orange-600 transition-transform hover:scale-110 z-[100] focus:outline-none">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+    </button>
+
+    <!-- CONTACT POPUP MODAL -->
+    <div id="contactModal" class="fixed inset-0 bg-black/60 z-[110] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-md shadow-2xl w-full max-w-5xl relative overflow-hidden flex flex-col md:flex-row transform transition-all">
+            
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 z-10 bg-white rounded-full p-1 shadow-sm transition focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <!-- Left Side: Enquiry Form -->
+            <div class="w-full md:w-1/2 bg-[#f0f0f0] p-8 md:p-12">
+                <h3 class="text-3xl font-bold text-[#2b2b5c] header-font mb-8 uppercase text-center md:text-left">Enquiry Form</h3>
+                <form class="space-y-5">
+                    <div><input type="text" placeholder="Name *" class="w-full p-3.5 border border-gray-200 rounded focus:outline-none focus:border-header-orange bg-white shadow-sm" required></div>
+                    <div><input type="email" placeholder="Email *" class="w-full p-3.5 border border-gray-200 rounded focus:outline-none focus:border-header-orange bg-white shadow-sm" required></div>
+                    <div><input type="text" placeholder="Subject *" class="w-full p-3.5 border border-gray-200 rounded focus:outline-none focus:border-header-orange bg-white shadow-sm" required></div>
+                    <div><textarea placeholder="Message *" rows="4" class="w-full p-3.5 border border-gray-200 rounded focus:outline-none focus:border-header-orange bg-white shadow-sm resize-none" required></textarea></div>
+                    <div class="flex items-center space-x-4">
+                        <div id="captchaQuestion" class="bg-white border border-gray-300 px-5 py-3.5 shadow-sm font-mono text-gray-800 font-bold tracking-wider rounded">1 + 2 = ?</div>
+                        <input id="captchaInput" type="text" placeholder="Enter Captcha" class="flex-1 p-3.5 border-2 border-blue-200 rounded focus:outline-none focus:border-blue-400 shadow-sm bg-white" required>
+                    </div>
+                    <div class="pt-2 text-right md:text-left text-right">
+                        <button type="submit" class="bg-[#f39c12] hover:bg-orange-500 text-white font-bold py-3.5 px-10 rounded shadow transition-colors inline-block">SEND</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Address & Info -->
+            <div class="w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center">
+                <div class="mb-10">
+                    <h4 class="text-xl font-black text-[#2b2b5c] header-font mb-5 uppercase tracking-wide">Address</h4>
+                    <div class="flex items-start text-gray-600">
+                        <svg class="w-6 h-6 mr-4 mt-0.5 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <div>
+                            <p class="font-bold text-gray-700 text-lg mb-1">GUJARAT BADMINTON ASSOCIATION</p>
+                            <p class="text-[15px] leading-relaxed">10, Riviera 30 Bunglows, 100 Ft Anandnagar Road, Behind Kiran Motors, Satellite, Ahmedabad - 380 015, Gujarat, India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-[17px] font-black text-[#2b2b5c] header-font mb-5 uppercase tracking-wide leading-snug">Any query for player registration or entry please contact</h4>
+                    <div class="flex items-start text-gray-600 mb-5">
+                        <svg class="w-5 h-5 mr-4 mt-1 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <div>
+                            <p class="text-[15px] mb-1">+91 76004 09133</p>
+                            <p class="text-[15px]">+91 98250 32812</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start text-gray-600">
+                        <svg class="w-5 h-5 mr-4 mt-1 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <div>
+                            <p class="text-[15px] mb-1">contact@gujaratbadminton.org</p>
+                            <p class="text-[15px]">entry@gujaratbadminton.org</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Logic ---
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if(mobileMenuBtn && closeMobileMenu && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                });
+
+                closeMobileMenu.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    document.body.style.overflow = '';
+                });
+            }
+
+            // --- Contact Modal Logic & Dynamic Captcha ---
+            const contactFab = document.getElementById('contactFab');
+            const contactModal = document.getElementById('contactModal');
+            const closeModal = document.getElementById('closeModal');
+            const captchaQuestion = document.getElementById('captchaQuestion');
+            const captchaInput = document.getElementById('captchaInput');
+
+            function generateCaptcha() {
+                const num1 = Math.floor(Math.random() * 9) + 1;
+                const num2 = Math.floor(Math.random() * 9) + 1;
+                captchaQuestion.textContent = `${num1} + ${num2} = ?`;
+                if(captchaInput) captchaInput.value = '';
+            }
+
+            if(contactFab) {
+                contactFab.addEventListener('click', () => {
+                    contactModal.classList.remove('hidden');
+                    contactModal.classList.add('flex');
+                    generateCaptcha();
+                });
+            }
+
+            if(closeModal) {
+                closeModal.addEventListener('click', () => {
+                    contactModal.classList.add('hidden');
+                    contactModal.classList.remove('flex');
+                });
+            }
+
+            if(contactModal) {
+                contactModal.addEventListener('click', (e) => {
+                    if(e.target === contactModal) {
+                        contactModal.classList.add('hidden');
+                        contactModal.classList.remove('flex');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
